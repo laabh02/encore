@@ -1,11 +1,10 @@
 import {createClient} from '@supabase/supabase-js';
 import {AccessToken} from 'livekit-server-sdk';
 import {drainMedia} from './media-service';
-import {env as workerEnv} from 'cloudflare:workers';
+import {readRuntimeSetting} from './runtime-environment';
 
 export function settings(){
- const e=workerEnv as unknown as Record<string,string|undefined>;
- const read=(key:string)=>e[key]||process.env[key]||'';
+ const read=readRuntimeSetting;
  return {supabaseUrl:read('SUPABASE_URL'),supabaseKey:read('SUPABASE_PUBLISHABLE_KEY'),serviceKey:read('SUPABASE_SERVICE_ROLE_KEY'),livekitUrl:read('LIVEKIT_URL'),livekitKey:read('LIVEKIT_API_KEY'),livekitSecret:read('LIVEKIT_API_SECRET'),sweepSecret:read('ENCORE_SWEEP_SECRET')};
 }
 export function isConfigured(){const c=settings();return Boolean(c.supabaseUrl&&c.supabaseKey&&c.serviceKey&&c.livekitUrl&&c.livekitKey&&c.livekitSecret);}
