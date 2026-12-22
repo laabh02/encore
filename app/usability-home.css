@@ -1,0 +1,45 @@
+/* Intent comes first; the handmade studio remains a place to explore. */
+.clay-home .studio-opening-menu{width:min(420px,38vw);padding-top:clamp(90px,14svh,160px)}
+.clay-home .studio-opening-menu h1{margin-block:10px;font-size:clamp(70px,7vw,104px)}
+.clay-home .entry-role-actions{gap:12px;margin-top:22px}
+.clay-home .entry-role-actions .button{width:270px;min-height:50px;font-size:16px}
+.clay-home .entry-tour{min-height:44px;justify-content:flex-start;font-size:15px}
+.entry-sound-options{margin-top:16px;color:var(--muted);font-size:13px}
+.entry-sound-options>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+.entry-sound-options button{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--cream);cursor:pointer;font:inherit}
+.entry-sound-options button:hover{background:var(--surface,#f4e8d2)}
+.clay-home .studio-entry-caption{position:static;display:block;margin-top:16px;font-size:12px;line-height:1.6;max-width:300px}
+.clay-home .clay-story{padding-block:64px 50px}
+.clay-home .clay-sounds{padding-block:42px 50px;border-top:1px solid var(--line)}
+.clay-home .clay-preview{padding:40px;border-radius:36px;background:rgba(164,179,148,.11);margin-block:28px 56px}
+.clay-home .clay-community{padding-block:34px 40px;border-bottom:1px solid var(--line)}
+.clay-home .clay-closing{padding-block:65px 70px}
+/* Supporting copy is readable without waiting for a reveal animation. */
+.clay-home .clay-pop{opacity:1;transform:none}
+.clay-home .typing-heading:not([data-typing-id="story-title"]) .typing-glyph{opacity:1;visibility:visible}
+@media(max-width:850px){
+ .clay-home .studio-opening-menu{width:40vw;padding-top:95px}
+ .clay-home .studio-opening-menu h1{font-size:76px}
+ .clay-home .studio-opening-menu>p{font-size:16px}
+ .clay-home .entry-role-actions .button{width:100%;font-size:15px}
+ .clay-home .clay-preview{padding:28px}
+}
+@media(max-width:600px){
+ .clay-home.studio-phase-menu .studio-hero{height:auto;min-height:940px}
+ .clay-home .studio-opening-menu{width:calc(100% - 48px);margin-inline:24px;padding-top:48px}
+ .clay-home .studio-opening-menu h1{font-size:68px}
+ .clay-home .studio-opening-menu>p{font-size:17px;line-height:1.55}
+ .clay-home .entry-role-actions{flex-direction:column;align-items:stretch;gap:10px;margin-top:18px}
+ .clay-home .entry-role-actions .button{width:100%;min-height:48px;font-size:16px}
+ .clay-home .entry-tour{justify-content:center}
+ .clay-home .entry-sound-options{margin-top:7px;text-align:center}
+ .clay-home .entry-sound-options>div{justify-content:center}
+ .clay-home .studio-entry-caption{max-width:none;text-align:center;margin-top:10px}
+ .clay-home.studio-phase-menu .studio-scene{top:580px;height:320px;pointer-events:none}
+ .clay-home .clay-story{padding-block:48px 32px}
+ .clay-home .clay-sounds{padding-block:32px}
+ .clay-home .clay-preview{padding:26px 20px;margin-block:20px 36px;border-radius:26px}
+ .clay-home .clay-closing{padding-block:48px}
+}
+@media(prefers-reduced-motion:reduce){.entry-sound-options *{transition:none}}
+

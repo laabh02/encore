@@ -1,0 +1,8 @@
+import type {ExperienceSnapshot,MusicianSettings} from './experience-types';
+export type Profile=Partial<MusicianSettings>&{username?:string|null;id:string;display_name:string;bio:string;genres:string[];instruments:string[];languages:string[]};
+export type SessionRecord={id:string;musician_id:string;listener_id:string;room_name:string;created_at:string;connected_at:string|null;ended_at:string|null;cohort:string};
+export type Message={client_event_id?:string|null;id:string;sender_id:string;body:string;created_at:string};
+export type SongRequest={id:string;title:string;artist:string;status:'pending'|'accepted'|'declined'|'completed';suggestion?:string};
+export type Consent={id:string;teen_email:string;granted:boolean;verified:boolean;guardian_id:string};
+export type DeviceSettings={deviceId:string;music:boolean;echo:boolean;dataSaver?:boolean};
+export type Snapshot=ExperienceSnapshot&{following_windows?:import('./listening-windows').ListeningWindow[];own_windows?:import('./listening-windows').ListeningWindow[];private_room?:{code:string;expires_at:string;role:'musician'|'listener'}|null;public_onboarding_required?:boolean;receipts_in?:string[];receipts_delivered?:string[];profile:Profile|null;eligibility:{access_source?:string;cohort:string|null;allowed:boolean;restricted:boolean;verified_until:string|null}|null;launch_ready:boolean;staffed:boolean;is_moderator:boolean;queue:{joined_at:string;role:string;languages?:string[];genres?:string[];instruments?:string[];broad?:boolean}|null;session:SessionRecord|null;partner:Profile|null;messages:Message[];requests:SongRequest[];following:Profile[];applause_count:number;follower_count:number;consents:Consent[]};

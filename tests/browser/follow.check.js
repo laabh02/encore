@@ -1,0 +1,30 @@
+async (page) => {
+ const passed=[];
+ const check=(value,label)=>{if(!value)throw new Error(label);passed.push(label);};
+ await page.getByRole('button',{name:'Existing follower',exact:true}).click();
+ await page.getByRole('button',{name:'Leave',exact:true}).click();
+ await page.getByRole('button',{name:'Following',exact:true}).waitFor();
+ check(await page.getByRole('button',{name:'Following',exact:true}).getAttribute('aria-pressed')==='true','Saved follow is shown after leaving');
+ await page.getByRole('button',{name:'Following',exact:true}).click();
+ await page.getByRole('button',{name:'Follow this musician',exact:true}).waitFor();
+ check((await page.getByLabel('Saved follows').innerText()).includes('0'),'Unfollow updates the saved relationship');
+ await page.getByRole('button',{name:'Follow this musician',exact:true}).click();
+ await page.getByRole('button',{name:'Following',exact:true}).waitFor();
+ check((await page.getByLabel('Saved follows').innerText()).includes('1'),'Follow restores the saved relationship');
+ await page.getByLabel('Fail follow request').check();
+ await page.getByRole('button',{name:'Following',exact:true}).click();
+ await page.getByRole('status').filter({hasText:'Fixture follow request failed.'}).waitFor();
+ check(await page.getByRole('button',{name:'Following',exact:true}).isVisible(),'Failed mutation preserves the saved label');
+ await page.getByLabel('Fail follow request').uncheck();
+ await page.getByRole('button',{name:'Refresh without followed musician',exact:true}).click();
+ await page.getByRole('button',{name:'Follow this musician',exact:true}).waitFor();
+ check((await page.getByLabel('Saved follows').innerText()).includes('0'),'Refreshed data updates the follow label');
+ await page.getByRole('button',{name:'New listener',exact:true}).click();
+ await page.getByRole('button',{name:'Leave',exact:true}).click();
+ check(await page.getByRole('button',{name:'Follow this musician',exact:true}).isVisible(),'New listeners start unfollowed');
+ await page.getByRole('button',{name:'Musician',exact:true}).click();
+ await page.getByRole('button',{name:'Leave',exact:true}).click();
+ check(await page.getByRole('button',{name:'Follow this musician',exact:true}).count()===0,'Performer has no listener follow button');
+ check(await page.getByRole('button',{name:'Send a little appreciation',exact:true}).count()===0,'Performer has no listener appreciation button');
+ return passed;
+}

@@ -1,0 +1,2 @@
+[functions.encore-maintenance]
+verify_jwt = false

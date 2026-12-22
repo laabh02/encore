@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateBirthDate} from '../lib/public-signup.ts';
+test('public signup rejects under-13, future and impossible dates at the birthday boundary',()=>{const today=new Date('2026-11-07T12:00:00Z');assert.equal(validateBirthDate('2013-11-07',today),'2013-11-07');for(const value of ['2013-11-08','2030-01-01','2010-02-30','1890-01-01',''])assert.throws(()=>validateBirthDate(value,today));});
+test('signup can use the explicit India birthday boundary',()=>{assert.equal(validateBirthDate('2013-11-08',new Date('2026-11-07T18:30:00Z'),'Asia/Kolkata'),'2013-11-08');});

@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {deliveryLabel,shortcutAction,reconnectRemaining,formatChatTime} from '../lib/room-experience.ts';
+test('delivery labels never imply read and wait for receipt after eight seconds',()=>{assert.equal(deliveryLabel('sending',0,7999),'Sending…');assert.equal(deliveryLabel('saved',0,8000),'Waiting for recipient…');assert.equal(deliveryLabel('delivered',0,9999),'Delivered');assert.equal(deliveryLabel('failed',0,9999),'Not sent');});
+test('shortcuts never act in an editor/dialog or with modifiers',()=>{assert.equal(shortcutAction('m',false,false,false),'mic');assert.equal(shortcutAction('c',false,false,false),'chat');assert.equal(shortcutAction('m',true,false,false),null);assert.equal(shortcutAction('m',false,true,false),null);assert.equal(shortcutAction('m',false,false,true),null);});
+test('reconnect threshold is bounded and invalid timestamps have a safe display',()=>{assert.equal(reconnectRemaining(0,5000),15);assert.equal(reconnectRemaining(0,50000),0);assert.equal(formatChatTime('bad'),'');});

@@ -1,0 +1,11 @@
+import {createRoot} from 'react-dom/client';
+import Encore from '../../components/encore';
+import {StudioProvider} from '../../components/studio-experience';
+import {actions,refreshFixture} from './lobby-transport';
+import '../../app/globals.css';
+import '../../app/experience.css';
+import '../../app/clay.css';
+const originalFetch=window.fetch.bind(window);
+window.fetch=(input,init)=>String(input)==='/api/config'?Promise.resolve(Response.json({configured:true,supabaseUrl:'https://fixture.invalid',supabaseKey:'fixture-public'})):originalFetch(input,init);
+Object.assign(window,{lobbyFixture:{refresh:refreshFixture,actions}});
+createRoot(document.getElementById('root')!).render(<StudioProvider><Encore/></StudioProvider>);

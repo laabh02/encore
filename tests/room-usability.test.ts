@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {composeChatDraft} from '../lib/room-usability.ts';
+test('starter drafts preserve existing writing and stay within chat limit',()=>{assert.equal(composeChatDraft('My hello','That moved me.'),'My hello That moved me.');assert.equal(composeChatDraft('','Hello!'),'Hello!');assert.equal(composeChatDraft('x'.repeat(499),'Hello!'),'x'.repeat(499));assert.equal(composeChatDraft('x'.repeat(600),'Hello!').length,500);});

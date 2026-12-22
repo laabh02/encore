@@ -1,0 +1,18 @@
+export type RepertoireItem={title:string;artist:string};
+export type MusicianSettings={repertoire:RepertoireItem[];open_to_requests:boolean};
+export type ReadinessItem={key:string;label:string;ready:boolean};
+export type WaitEstimate={samples:number;lower_seconds:number;upper_seconds:number};
+export type ScheduledSession={id:string;title:string;cohort:'13-15'|'16-17'|'18+';starts_at:string;ends_at:string;cancelled_at:string|null;going:boolean};
+export type FeedbackInput={session_id:string;sound:number;connection:number;note:string};
+export type OwnFeedback=FeedbackInput&{created_at:string};
+export type ExperienceSnapshot={readiness?:ReadinessItem[];wait_estimate?:WaitEstimate|null;scheduled_sessions?:ScheduledSession[];own_feedback_session_ids?:string[];own_feedback?:OwnFeedback[];feedback_pending_sessions?:{id:string;ended_at:string}[]};
+export type OrganizerObservability={journey_funnel?:{period_start:string;period_end:string;participants:number;actors_by_stage:Record<string,number>};
+ database:{status:'ok';measured_at:string};
+ maintenance:{last_attempt_at:string|null;last_success_at:string|null;status:'start'|'ok'|'error'|null;last_error:string|null};
+ cleanup:{pending:number;failed:number;oldest_pending_at:string|null};
+ activity:{active_sessions:number;queue_entries:number;stale_queue_entries:number;unconnected_ended_24h:number;queue_attempts_today:number;queue_failures_today:number;operation_recording_since:string};
+ usage:{database_bytes:number;connection_minutes:number;period_start:string;capacity:number;database_allowance_bytes:number|null;connection_allowance_minutes:number|null;allowances_updated_at:string|null;provider_bandwidth_bytes:null;provider_billing_total:null};
+ feedback:{count:number;sound_average:number|null;connection_average:number|null;recent:Array<OwnFeedback&{user_id:string}>};
+ scheduled_sessions:ScheduledSession[];
+};
+export type ExperienceAction=(action:string,payload?:Record<string,unknown>)=>Promise<unknown|null>;

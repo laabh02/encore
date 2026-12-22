@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readEntryIntent,writeEntryIntent,clearEntryIntent,ENTRY_INTENT_KEY} from '../lib/entry-intent.ts';
+function storage(){const map=new Map<string,string>();return {getItem:(k:string)=>map.get(k)??null,setItem:(k:string,v:string)=>{map.set(k,v);},removeItem:(k:string)=>{map.delete(k);}};}
+test('role and discovery intent survive a sign-in round trip and can be consumed',()=>{const s=storage();writeEntryIntent(s,{role:'listener',instruments:['Piano']});assert.deepEqual(readEntryIntent(s),{role:'listener',genres:[],instruments:['Piano']});clearEntryIntent(s);assert.equal(readEntryIntent(s),null);});
+test('entry intent rejects untrusted roles and filters unsupported or oversized preferences',()=>{const s=storage();s.setItem(ENTRY_INTENT_KEY,JSON.stringify({role:'admin',instruments:['Piano']}));assert.equal(readEntryIntent(s),null);s.setItem(ENTRY_INTENT_KEY,JSON.stringify({role:'musician',genres:['Acoustic','Anything'],instruments:['Piano','<script>']}));assert.deepEqual(readEntryIntent(s),{role:'musician',genres:['Acoustic'],instruments:['Piano']});});
+test('corrupt or blocked session storage never prevents entering Encore',()=>{const bad={getItem:()=>'{bad',setItem:()=>{throw Error('blocked');},removeItem:()=>{throw Error('blocked');}};assert.equal(readEntryIntent(bad),null);assert.doesNotThrow(()=>writeEntryIntent(bad,{role:'listener'}));assert.doesNotThrow(()=>clearEntryIntent(bad));});

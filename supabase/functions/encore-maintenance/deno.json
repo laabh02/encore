@@ -1,0 +1,1 @@
+{"imports":{"@supabase/supabase-js":"npm:@supabase/supabase-js@2.119.0","livekit-server-sdk":"npm:livekit-server-sdk@2.19.2"},"compilerOptions":{"lib":["deno.ns","dom","esnext"]}}

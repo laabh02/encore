@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {weeklyWindows} from '../lib/listening-windows.ts';
+test('weekly windows preserve local wall-clock times and bound repetition',()=>{const w=weeklyWindows('2026-11-09T18:00','2026-11-09T19:00',4);assert.equal(w.length,4);assert.equal(new Date(w[3].starts_at).getDate(),30);assert.equal(new Date(w[3].starts_at).getHours(),18);assert.throws(()=>weeklyWindows('bad','bad',4),/valid/i);assert.throws(()=>weeklyWindows('2026-11-09T18:00','2026-11-09T17:00',4),/end/i);assert.throws(()=>weeklyWindows('2026-11-09T18:00','2026-11-10T18:00',4),/eight/i);assert.throws(()=>weeklyWindows('2026-11-09T18:00','2026-11-09T19:00',8),/four/i);});
